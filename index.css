@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Haettenschweiler", "Impact", sans-serif;
+  --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-paper: #f6f1e3;
+  --color-paper-deep: #ebe3d0;
+  --color-ink: #16233f;
+  --color-ball: #1b3fa0;
+  --color-rubric: #b3261e;
+  --color-rule: #c6d5ea;
+  --color-desk: #3d4239;
+  --color-desk-deep: #2b2f28;
+  --color-highlight: #f7d84b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #2b2f28;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-ink);
+}
+
+/* --- the desk: the whole page sits on a laminate school desk --- */
+.desk-surface {
+  background-color: #3d4239;
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(255, 244, 214, 0.14), transparent 60%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0) 3px,
+      rgba(255, 255, 255, 0.03) 7px,
+      rgba(0, 0, 0, 0) 12px
+    ),
+    linear-gradient(180deg, #454a40 0%, #3d4239 45%, #31352d 100%);
+}
+
+/* --- a sheet of paper laid on the desk --- */
+.sheet {
+  position: relative;
+  background-color: var(--color-paper);
+  background-image: url("images/paper.jpg");
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 24px 50px -18px rgba(0, 0, 0, 0.7),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(120, 100, 60, 0.09)),
+    radial-gradient(120% 90% at 50% 0%, transparent 60%, rgba(90, 70, 40, 0.16));
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+
+/* ruled / squared paper */
+.grid-paper {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(94, 133, 180, 0.28) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(94, 133, 180, 0.28) 23px 24px);
+}
+
+.tape {
+  position: absolute;
+  width: 118px;
+  height: 30px;
+  background: rgba(247, 216, 75, 0.42);
+  border-left: 1px dashed rgba(0, 0, 0, 0.14);
+  border-right: 1px dashed rgba(0, 0, 0, 0.14);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(1px);
+}
+
+.stroke-underline {
+  background-image: linear-gradient(transparent 62%, rgba(247, 216, 75, 0.9) 62%);
+}
+
+/* --- marquee band --- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: slide 34s linear infinite;
+}
+@keyframes slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* --- hand-drawn arrow / annotation --- */
+.note {
+  font-family: var(--font-hand);
+  color: var(--color-rubric);
+  line-height: 1.05;
+}
+
+/* --- ladder table --- */
+.ladder-row:hover {
+  background: rgba(247, 216, 75, 0.55);
+}
+
+.stamp {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.vertical-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* --- scroll reveal --- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.9, 0.25, 1),
+    transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@keyframes inkIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+.ink-in {
+  animation: inkIn 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes blinkCaret {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.15;
+  }
+}
+.caret {
+  animation: blinkCaret 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .ink-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
